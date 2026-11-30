@@ -34,3 +34,22 @@ git clone https://github.com/Clement-2333/clash-rule-optimizer.git "$env:USERPRO
 AI エージェントに自然言語で依頼してください：
 - 「FlClash のルーティングルールを最適化して、IPv6 と広告ブロックを有効にして。」
 - 「2つのサブスクリプションを統合し、優先順位と自動フェイルオーバーを設定して。」
+
+---
+
+## Windows デスクトップアプリ（`desktop/`）
+
+[`desktop/`](desktop/) に Windows 向けのスタンドアロン GUI アプリ（`CustomTkinter` + `PyInstaller`）を同梱しています：
+- **FlClash**、**Clash Verge Rev**、**Mihomo Party**、**Clash Nyanpasu** とサブスクリプション（残量表示対応）を自動検出。
+- **メイン（`url-test`）**、**フェイルオーバー（`fallback`）**、**AI / ストリーミング** 用のノードを GUI で選択可能。
+- 設定変更前に自動バックアップを作成し、クライアント再起動前に事前通知を行います。
+
+### ソースから実行 / `.exe` ビルド
+```powershell
+cd desktop
+pip install -r requirements.txt
+python app.py
+# 単一実行ファイル ClashRuleOptimizer.exe をビルド：
+.\build_exe.ps1
+```
+GitHub リポジトリの **Actions** タブからもビルド済みの Windows `.exe`（`.github/workflows/build-windows.yml`）をダウンロードできます。

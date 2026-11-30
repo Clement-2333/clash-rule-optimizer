@@ -45,3 +45,22 @@ AI 会按以下流程执行：
 1. 自动探测本地安装的 Clash 客户端与订阅节点（绝不回显订阅链接或 Token）。
 2. 询问你具体希望使用的主力节点、备选兜底节点和业务分流偏好。
 3. 备份原配置后写入覆写脚本或融合配置；如需重启客户端会提前通知你，并在完成后引导你手动打开软件重连与验证。
+
+---
+
+## Windows 桌面版软件（`desktop/`）
+
+仓库 [`desktop/`](desktop/) 目录中已包含可独立打包运行的 Windows 桌面图形界面程序（基于 `CustomTkinter` + `PyInstaller`）：
+- 自动扫描本机的 **FlClash**、**Clash Verge Rev**、**Mihomo Party**、**Clash Nyanpasu** 与现有订阅（含剩余流量展示）。
+- 可视化勾选分配 **主力测速（`url-test`）**、**故障兜底（`fallback`）** 与 **AI / 流媒体** 节点，一键开关 IPv6 与 `.mrs` 去广告规则。
+- 写入前自动备份原配置；关闭/重启客户端前会先弹窗提示，并引导手动重连。
+
+### 源码运行或打包 `.exe`
+```powershell
+cd desktop
+pip install -r requirements.txt
+python app.py
+# 或一键打包单文件 ClashRuleOptimizer.exe：
+.\build_exe.ps1
+```
+也可以在 GitHub 仓库的 **Actions** 页面直接下载自动构建的 Windows `.exe` 产物（由 `.github/workflows/build-windows.yml` 生成）。

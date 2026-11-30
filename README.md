@@ -45,3 +45,22 @@ The agent will:
 1. Detect your installed Clash client and existing subscription profiles (without exposing your subscription URLs or tokens).
 2. Ask which nodes/regions to use as primary, fallback, and AI/streaming groups.
 3. Back up your current configuration, apply the override script or merged profile, notify you before any restart, and guide you to reconnect and verify.
+
+---
+
+## Windows Desktop App (`desktop/`)
+
+A standalone Windows GUI (`ClashRuleOptimizer.exe`, built with `CustomTkinter` + `PyInstaller`) is included in [`desktop/`](desktop/):
+- Auto-detects **FlClash**, **Clash Verge Rev**, **Mihomo Party**, and **Clash Nyanpasu**, along with your subscriptions and remaining traffic quotas.
+- Lets you interactively pick nodes for **Primary (`url-test`)**, **Fallback (`fallback`)**, and **AI / Streaming** groups.
+- Automatically backs up existing configs and notifies you before restarting any running Clash client.
+
+### Run from source or build `.exe`
+```powershell
+cd desktop
+pip install -r requirements.txt
+python app.py
+# Or build a single-file ClashRuleOptimizer.exe:
+.\build_exe.ps1
+```
+You can also download prebuilt Windows `.exe` artifacts from the **Actions** tab (`.github/workflows/build-windows.yml`).
